@@ -82,9 +82,10 @@ Azure DevOps que a empresa já tem.
   inteiros ou recomendam valores, conforme as respostas.
 - **Ajuda em cada campo**: o "?" explica o que o campo significa e, gerado
   das próprias regras, o que cada resposta provoca no resto do formulário.
-- **Instalação em um passo**: a tela de configuração lê o catálogo, mostra
-  exatamente o que vai criar e cria campos, páginas, grupos e regras no
-  processo herdado da organização.
+- **Instalação em um passo**: a tela de configuração baixa o catálogo do
+  servidor da ParSoM (**Load ParSoM catalog**; o cliente não precisa de
+  nenhum arquivo), mostra exatamente o que vai criar e cria campos, páginas,
+  grupos e regras no processo herdado da organização.
 
 ### 2.2 Um clique: o repositório aprende como a equipe trabalha
 
@@ -297,12 +298,16 @@ npm run build-dev      # compilação de desenvolvimento
    https://marketplace.visualstudio.com/manage como extensão privada.)
 3. **Catálogos**: em *Organization settings*, no grupo *Extensions*, abra
    **ParSoM Smart Fields**. Escolha o processo e o tipo **Epic**, aba
-   *Import / Export*, *Choose file* →
-   `Catalogos/Epic_2.17.0/04-parsom-master-config.json`. Confira a prévia
-   (nada é criado antes do próximo clique), clique em *Create fields and
-   load rules* e salve. Repita com o tipo **Feature** e
-   `Catalogos/Feature_1.2.0/06-parsom-feature-config.json` (a prévia
-   mostra 2 páginas, 10 grupos, 40 campos e 34 regras).
+   *Import / Export*, **Load ParSoM catalog**: a extensão baixa o
+   catálogo do servidor da ParSoM. Confira a prévia (nada é criado antes
+   do próximo clique), clique em *Create fields and load rules* e salve.
+   Repita com o tipo **Feature** (a prévia mostra 2 páginas, 10 grupos,
+   40 campos e 34 regras). Os catálogos ficam no servidor em
+   `App_Data/parsom-ia-templates/catalogo-epic/` e `catalogo-feature/`,
+   um arquivo em cada pasta, copiados de
+   `Catalogos/Epic_2.17.0/catalogo-epic.json` e
+   `Catalogos/Feature_1.2.0/catalogo-feature.json`; *Choose file* ainda
+   aceita um arquivo do computador.
 4. **Usar**: crie um Epic, preencha as páginas ParSoM, salve, e use
    **"…" → Create AI files in the repository**.
 
@@ -310,7 +315,8 @@ O passo a passo completo, com cada tela, está no manual, em
 **https://parsomproject.com.br/manual/** (português, inglês e espanhol).
 No repositório: [`site/manual/index.html`](site/manual/index.html) e o PDF
 [`Manual/Manual-ParSoM-Smart-Fields.pdf`](Manual/Manual-ParSoM-Smart-Fields.pdf)
-(português).
+(português). Depois de mudar o manual, `npm run manual:pdf` gera o PDF de
+novo (Edge ou Chrome, com internet para as fontes) e grava nos dois lugares.
 
 ### 5.4 O servidor de regras, localmente
 
@@ -358,12 +364,12 @@ python scripts/session-start.py --etapas --sem-azure # quadro de modelos por eta
 | `src/confighub/` | A tela de configuração: importação de catálogos, editor de regras, histórico, exportação |
 | `src/iarepo/` | "Create AI files in the repository" e "Copy AI guidance data" |
 | `src/common/` | A lógica pura (regras, cascatas, aplicabilidade, licença) e os testes |
-| `Catalogos/` | Os catálogos do Epic (2.17.0) e da Feature (1.2.0) |
+| `Catalogos/` | Os catálogos do Epic (2.17.0) e da Feature (1.2.0): `catalogo-epic.json` e `catalogo-feature.json`, os arquivos copiados para o servidor |
 | `servidor-mcp/ParsomMcp/` | O servidor de regras (ASP.NET Core, MCP) |
 | `servidor-mcp/conteudo/<conjunto>/` | A fonte das regras servidas, um `.md` por documento |
 | `servidor-mcp/conjunto/<conjunto>/` | O conjunto enxuto que o botão grava no repositório |
 | `servidor-mcp/sql/` | Esquema do banco e as cargas geradas das regras |
-| `licensing/` | Páginas do site da ParSoM: lista de licenças e entrega dos conjuntos |
+| `licensing/` | Páginas do site da ParSoM: lista de licenças e entrega dos conjuntos de IA e dos catálogos |
 | `marketplace/` | Textos da Marketplace: descrição, privacidade, licença |
 | `Manual/`, `site/` | Manual em PDF e o site com o manual em três idiomas |
 | `Azure-DevOps-Fields.json` | O manifesto da extensão |
