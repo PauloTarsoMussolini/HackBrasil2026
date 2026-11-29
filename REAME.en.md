@@ -90,9 +90,10 @@ Azure DevOps the company already has.
 - **Help on every field**: the "?" explains what the field means and,
   generated from the rules themselves, what each answer causes in the rest
   of the form.
-- **One-step installation**: the configuration screen reads the catalog,
-  shows exactly what it will create, and creates fields, pages, groups and
-  rules in the organization's inherited process.
+- **One-step installation**: the configuration screen downloads the catalog
+  from the ParSoM server (**Load ParSoM catalog**; the customer needs no
+  file), shows exactly what it will create, and creates fields, pages,
+  groups and rules in the organization's inherited process.
 
 ### 2.2 One click: the repository learns how the team works
 
@@ -316,12 +317,16 @@ npm run build-dev      # development build
    https://marketplace.visualstudio.com/manage as a private extension.)
 3. **Catalogs**: in *Organization settings*, under *Extensions*, open
    **ParSoM Smart Fields**. Choose the process and the **Epic** type, the
-   *Import / Export* tab, *Choose file* →
-   `Catalogos/Epic_2.17.0/04-parsom-master-config.json`. Check the preview
+   *Import / Export* tab, **Load ParSoM catalog**: the extension
+   downloads the catalog from the ParSoM server. Check the preview
    (nothing is created before the next click), click *Create fields and
-   load rules* and save. Repeat with the **Feature** type and
-   `Catalogos/Feature_1.2.0/06-parsom-feature-config.json` (the preview
-   shows 2 pages, 10 groups, 40 fields and 34 rules).
+   load rules* and save. Repeat with the **Feature** type (the preview
+   shows 2 pages, 10 groups, 40 fields and 34 rules). On the server the
+   catalogs live in `App_Data/parsom-ia-templates/catalogo-epic/` and
+   `catalogo-feature/`, one file per folder, copied from
+   `Catalogos/Epic_2.17.0/catalogo-epic.json` and
+   `Catalogos/Feature_1.2.0/catalogo-feature.json`; *Choose file* still
+   takes a file from the computer.
 4. **Use**: create an Epic, fill in the ParSoM pages, save, and use
    **"…" → Create AI files in the repository**.
 
@@ -330,7 +335,8 @@ The full walkthrough, with every screen, is in the manual at
 Spanish). In the repository:
 [`site/manual/index.html`](site/manual/index.html) and the PDF
 [`Manual/Manual-ParSoM-Smart-Fields.pdf`](Manual/Manual-ParSoM-Smart-Fields.pdf)
-(Portuguese).
+(Portuguese). After changing the manual, `npm run manual:pdf` prints the
+PDF again (Edge or Chrome, online for the fonts) into both places.
 
 ### 5.4 The rules server, locally
 
@@ -379,12 +385,12 @@ python scripts/session-start.py --etapas --sem-azure # model-per-stage board
 | `src/confighub/` | The configuration screen: catalog import, rule editor, history, export |
 | `src/iarepo/` | "Create AI files in the repository" and "Copy AI guidance data" |
 | `src/common/` | The pure logic (rules, cascades, applicability, license) and the tests |
-| `Catalogos/` | The Epic (2.17.0) and Feature (1.2.0) catalogs |
+| `Catalogos/` | The Epic (2.17.0) and Feature (1.2.0) catalogs: `catalogo-epic.json` and `catalogo-feature.json`, the files copied to the server |
 | `servidor-mcp/ParsomMcp/` | The rules server (ASP.NET Core, MCP) |
 | `servidor-mcp/conteudo/<set>/` | The source of the served rules, one `.md` per document |
 | `servidor-mcp/conjunto/<set>/` | The thin set the button writes to the repository |
 | `servidor-mcp/sql/` | Database schema and the loads generated from the rules |
-| `licensing/` | ParSoM website pages: license list and delivery of the sets |
+| `licensing/` | ParSoM website pages: license list and delivery of the AI sets and the catalogs |
 | `marketplace/` | Marketplace texts: description, privacy, license |
 | `Manual/`, `site/` | The PDF manual and the website with the manual in three languages |
 | `Azure-DevOps-Fields.json` | The extension manifest |
