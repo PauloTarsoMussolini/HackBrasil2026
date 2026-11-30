@@ -17,6 +17,15 @@ parando quando precisa de uma pessoa.
 > - **Manual de instalação, passo a passo:** https://parsomproject.com.br/manual/
 > - **Manual em PDF:** https://parsomproject.com.br/manual/Manual-ParSoM-Smart-Fields.pdf
 
+> **Importante: a extensão é privada.** Ela não aparece para qualquer
+> organização na loja da Microsoft. Antes de instalar, a ParSoM precisa
+> **compartilhar a extensão com a sua organização** e incluí-la na lista de
+> licenças. Peça por e-mail a **contato@parsomsolucoes.com.br**, informando o
+> nome da organização (o que aparece em `dev.azure.com/<nome>`). Sem esse
+> compartilhamento a extensão não pode ser instalada, e sem a licença o
+> catálogo, os arquivos de IA e as regras da IA não são entregues. Veja
+> [3.2](#32-antes-de-tudo-pedir-o-compartilhamento).
+
 ![Um Epic com as páginas ParSoM](images/marketplace/epic-form.jpg)
 
 ---
@@ -25,7 +34,14 @@ parando quando precisa de uma pessoa.
 
 1. [O problema](#1-o-problema)
 2. [A solução](#2-a-solução)
-3. [Como funciona, passo a passo](#3-como-funciona-passo-a-passo)
+3. [Instalar e usar, passo a passo](#3-instalar-e-usar-passo-a-passo)
+   - [3.1 O processo inteiro, numa imagem](#31-o-processo-inteiro-numa-imagem)
+   - [3.2 Antes de tudo: pedir o compartilhamento](#32-antes-de-tudo-pedir-o-compartilhamento)
+   - [3.3 Instalar na organização (administrador, uma vez)](#33-instalar-na-organização-administrador-uma-vez)
+   - [3.4 Usar a extensão no dia a dia (equipe)](#34-usar-a-extensão-no-dia-a-dia-equipe)
+   - [3.5 Preparar o computador para a IA (cada desenvolvedor, uma vez)](#35-preparar-o-computador-para-a-ia-cada-desenvolvedor-uma-vez)
+   - [3.6 Trabalhar com a IA](#36-trabalhar-com-a-ia)
+   - [3.7 Problemas comuns](#37-problemas-comuns)
 4. [Exemplos](#4-exemplos)
 5. [Como executar o projeto](#5-como-executar-o-projeto)
 6. [Estrutura do repositório](#6-estrutura-do-repositório)
@@ -126,31 +142,216 @@ Cada etapa grava no próprio item **o que foi feito, quando, com qual
 modelo, com qual esforço e quantos tokens**. Ao fim, a Feature soma tempo e
 tokens de cada fase.
 
-## 3. Como funciona, passo a passo
+## 3. Instalar e usar, passo a passo
 
-```
- Pessoas (decidem)                          IA (executa e registra)
- ─────────────────                          ───────────────────────
- 1. Preenchem o Epic e a Feature
-    nos campos inteligentes
- 2. Clicam "Create AI files" ─────────────▶ arquivos no repositório
-                                            (commit ou pull request)
- 3. Aprovam a Feature (Approved)
-                                            4. briefing: lê Epic e Feature,
-                                               mostra o próximo passo
-                                            5. bootstrap: gera CONTEXT.md
-                                               e a stack a partir do Epic
-                                            6. entrevista (quando a Feature
-                                               pede) e fatiamento em PBIs
- 7. Confirmam o fatiamento (Approved)
-                                            8. implement: testes primeiro,
-                                               branch própria, Committed;
-                                               pausa quando precisa decidir
- 9. Respondem perguntas (Paused → volta)
-                                           10. revisão de código, Bugs,
-                                               resumo; item em Done
-11. Fecham a Feature e o Epic (Closed)
-```
+Esta seção é o roteiro de quem vai usar o produto. O manual, com uma
+imagem de cada tela, está em **https://parsomproject.com.br/manual/**
+(português, inglês e espanhol); os números entre parênteses, como
+*(manual, passo 3)*, levam à parte correspondente dele.
+
+### 3.1 O processo inteiro, numa imagem
+
+![O processo inteiro: do pedido de compartilhamento ao trabalho com a IA](images/processo-parsom.png)
+
+São quatro papéis, um em cada coluna:
+
+| Quem | O que faz | Quando |
+|---|---|---|
+| **ParSoM** | Compartilha a extensão, libera a licença e mantém o servidor que entrega o catálogo, os arquivos de IA e as regras de cada etapa | Uma vez por organização; o servidor atende sempre |
+| **Administrador da organização** | Instala a extensão, prepara o processo e carrega os catálogos | Uma vez por organização |
+| **Equipe** (Product Owner, Arquitetura, usuários-chave) | Preenche o Epic e a Feature, aprova o que a IA vai fazer, responde perguntas e fecha | A cada Epic e Feature |
+| **Desenvolvedor + IA** | O desenvolvedor prepara o computador e abre a sessão; a IA prepara, fatia e implementa, registrando tudo no quadro | A cada Feature |
+
+As decisões são sempre de uma pessoa: a IA **nunca aprova nem fecha**
+os próprios itens. Ela só começa uma etapa quando você manda.
+
+### 3.2 Antes de tudo: pedir o compartilhamento
+
+A extensão **ParSoM Smart Fields** é publicada na loja da Microsoft como
+**privada**: só as organizações com quem a ParSoM a compartilhou conseguem
+vê-la e instalá-la. Além disso, a cada uso ela confere no servidor da
+ParSoM se a organização tem licença.
+
+1. Descubra o nome da sua organização: é o que aparece no endereço
+   `https://dev.azure.com/<nome>` (ou `https://<nome>.visualstudio.com`).
+2. Envie esse nome para **contato@parsomsolucoes.com.br**, pedindo o
+   compartilhamento da extensão.
+3. A ParSoM **compartilha a extensão** com a organização e a **inclui na
+   lista de licenças**, e avisa você por e-mail.
+4. Só então siga para a instalação (3.3).
+
+| Sem o compartilhamento | Sem a licença |
+|---|---|
+| A extensão não aparece em *Organization settings → Extensions → Shared*, e a página da loja não deixa instalar. | A extensão instala, mas **Load ParSoM catalog**, **Create AI files in the repository** e as regras da IA são recusados. |
+
+### 3.3 Instalar na organização (administrador, uma vez)
+
+Quem faz estes passos precisa ser **administrador da organização** no
+Azure DevOps (nuvem; o servidor local não é suportado).
+
+1. **Instalar a extensão** *(manual, passo 2)*. Depois do aviso da
+   ParSoM, entre em *Organization settings → Extensions → aba Shared*
+   (ou na página da loja,
+   `marketplace.visualstudio.com/items?itemName=ParsomProject.azure-devops-fields`),
+   clique em **Get it free**, escolha a sua organização e confirme. O aviso
+   *High privilege* é esperado: a extensão precisa gravar os arquivos de IA
+   no repositório.
+2. **Criar o processo** *(manual, passo 1)*. Em *Organization settings →
+   Process*, nos três pontos de **Scrum**, escolha *Create inherited
+   process* e dê o nome **Scrum ParSoM**.
+3. **Incluir os estados do fluxo** *(manual, 3.1)*. Em *Organization
+   settings → ParSoM Smart Fields* (no fim do menu), escolha o processo
+   *Scrum ParSoM*, aba *Import / Export*, e clique em **Add ParSoM states**.
+   São seis estados que o Scrum não tem: Epic **Approved** e **Closed**,
+   Feature **Approved** e **Closed**, Product Backlog Item **Paused** e
+   **Blocked**. Os passos seguintes esperam por eles.
+4. **Carregar o catálogo do Epic** *(manual, 3.2)*. Na mesma tela, tipo
+   **Epic**: **Load ParSoM catalog** (o catálogo vem do servidor da ParSoM;
+   não é preciso arquivo nenhum), confira a prévia, clique em **Create
+   fields and load rules**, espere uns dois minutos e clique em **Save
+   configuration**. Sem esse último clique as regras não ficam gravadas.
+5. **Carregar o catálogo da Feature** *(manual, 3.3)*. Troque o tipo para
+   **Feature** e repita: *Load ParSoM catalog → Create fields and load rules
+   → Save configuration*.
+6. **Criar o projeto** *(manual, passo 4)*. *New project*, em *Advanced*
+   escolha **Git** e o processo **Scrum ParSoM**.
+
+### 3.4 Usar a extensão no dia a dia (equipe)
+
+1. **Preencher o Epic**. Em *Boards → Work items → New Work Item → Epic*,
+   salve com um título: aparecem as quatro páginas da ParSoM. Cada campo tem
+   um **?** que explica o que preencher e o que cada resposta provoca. As
+   listas se ajustam umas às outras, e campos obrigatórios vazios ficam em
+   vermelho e impedem o salvamento. Quando o Epic estiver pronto, mude o
+   estado para **Approved**.
+2. **Criar os arquivos de IA** *(manual, passo 5)*, uma vez por
+   repositório. No Epic salvo, **"…" → Create AI files in the repository**,
+   escolha o conjunto da ferramenta que a equipe usa e confira a prévia
+   antes de clicar em *Create*:
+
+   | Conjunto | Para quem usa |
+   |---|---|
+   | **Anthropic Claude** | Claude Code (`CLAUDE.md`, habilidades, ganchos e scripts) |
+   | **OpenAI Codex** | Codex (`AGENTS.md`, habilidades em `.agents/`, ganchos e scripts) |
+   | **Devin** | Devin para a linha de comando (`AGENTS.md`, `.devin/`, scripts) |
+   | **Outras IAs** | Qualquer ferramenta que fale MCP, ou uma pessoa (`ORIENTACAO.md`) |
+
+   Nenhum arquivo existente é substituído. Repositório vazio: os arquivos
+   viram o primeiro commit. Com conteúdo: vão numa branch
+   `parsom/ia-<número do Epic>` com um pull request ligado ao Epic, que
+   alguém do time aprova.
+3. **Preencher a Feature**. Crie a Feature como **filha do Epic**,
+   preencha as duas páginas dela e, quando estiver pronta para a IA, mude
+   para **Approved**. É isso que libera a Feature para a IA.
+4. **Acompanhar pelo quadro**. A partir daí, a equipe aprova os itens que
+   a IA criar, responde quando um item fica em **Paused** e fecha a Feature
+   e o Epic (**Closed**) quando tudo estiver **Done** (veja 3.6).
+
+### 3.5 Preparar o computador para a IA (cada desenvolvedor, uma vez)
+
+Cada pessoa que vai trabalhar com a IA faz isto no próprio computador. Não
+precisa ser administrador. A IA entra no Azure DevOps **em nome da pessoa**
+e nunca consegue fazer mais do que ela pode.
+
+1. **Instalar os programas** *(manual, 6.3 e 7.1)*: Git, Python
+   (o comando `python` precisa funcionar no terminal), Node.js, a linha de
+   comando do Azure e a ferramenta de IA escolhida, já com o login feito
+   (Claude Code, Codex ou Devin).
+
+   ```powershell
+   winget install -e --id Microsoft.AzureCLI
+   az extension add --name azure-devops
+   ```
+
+2. **Criar o token pessoal** *(manual, 6.2)*. No Azure DevOps, *User
+   settings → Personal access tokens → New Token*: escolha **só a sua
+   organização**, validade de 90 dias e, em *Custom defined*, marque apenas:
+
+   | Permissão | Para quê |
+   |---|---|
+   | Work Items → **Read, write, & manage** | Ler Epic e Feature, criar e mover itens, comentar |
+   | Code → **Read & write** | Ler o código e enviar as branches de trabalho |
+   | Project and Team → **Read** | Encontrar o projeto |
+
+   Copie o token na hora (ele só aparece uma vez) e guarde num cofre de
+   senhas. Nunca o cole no chat da IA nem num arquivo do repositório.
+
+3. **Entregar o token à linha de comando do Azure** *(manual, 6.4)*:
+
+   ```powershell
+   az devops login --organization https://<sua-organização>.visualstudio.com
+   # cole o token quando pedir; para conferir:
+   az devops project list --organization https://<sua-organização>.visualstudio.com --output table
+   ```
+
+4. **Entregar o token às ferramentas da IA e ao servidor de regras**
+   *(manual, 6.5)*, pela variável `PERSONAL_ACCESS_TOKEN`. Só para a janela
+   aberta (mais seguro):
+
+   ```powershell
+   $env:PERSONAL_ACCESS_TOKEN = Read-Host "Cole o token" -MaskInput
+   ```
+
+   Ou de forma permanente, nas variáveis de ambiente da sua conta do
+   Windows.
+
+5. **Baixar o repositório** *(manual, 7.3)*:
+
+   ```powershell
+   git clone https://dev.azure.com/<organização>/<projeto>/_git/<repositório>
+   cd <repositório>
+   ```
+
+### 3.6 Trabalhar com a IA
+
+**Abrir a sessão**, sempre de dentro da pasta do repositório *(manual,
+7.4)*:
+
+| Ferramenta | Comando | Para implementar itens (modelo mais forte) |
+|---|---|---|
+| Claude Code | `.\scripts\iniciar-sessao.ps1` | `.\scripts\iniciar-sessao.ps1 -Modelo opus` |
+| OpenAI Codex | `.\scripts\iniciar-sessao.ps1` | `.\scripts\iniciar-sessao.ps1 -Modelo sol -Esforco high` |
+| Devin | `.\scripts\iniciar-sessao.ps1` | `.\scripts\iniciar-sessao.ps1 -Modelo swe-2-high` |
+| Outras IAs | ligue a ferramenta ao servidor MCP descrito em `ORIENTACAO.md` | — |
+
+`-Continuar` retoma a última conversa. No Git Bash, use
+`scripts/iniciar-sessao.sh`. Se o Windows bloquear scripts:
+`powershell -ExecutionPolicy Bypass -File .\scripts\iniciar-sessao.ps1`.
+
+**O que acontece ao abrir** *(manual, 7.5)*: a IA mostra um resumo com o
+ambiente da máquina, a ligação com o Azure DevOps, o repositório, o servidor
+de regras e o trabalho no quadro. Se faltar algo, a linha aparece como
+**FALHA** ou **ATENÇÃO**, com o comando que resolve. Depois a IA pergunta
+qual Epic (entre os *Approved*) e qual Feature usar, e termina com
+"Aguardo seu próximo passo": ela não começa nada sozinha.
+
+**O ciclo de trabalho, uma Feature por vez** *(manual, 7.6)*. O quadro
+*O que fazer agora*, no resumo, diz sempre o próximo comando:
+
+| Etapa | Claude Code / Devin | OpenAI Codex | O que a IA faz | O que a pessoa faz |
+|---|---|---|---|---|
+| Preparar o projeto | `/project-bootstrap <Feature>` | `$project-bootstrap <Feature>` | Gera os documentos de contexto a partir do Epic e da Feature | Confere |
+| Entrevista (se a Feature pedir) | indicado no resumo | indicado no resumo | Pergunta o que ficou em aberto | Responde |
+| Fatiar | `/to-tickets <Feature>` | `$mattpocock-skills:to-tickets <Feature>` | Divide a Feature em itens de backlog no quadro | Aprova cada item (**New → Approved**) |
+| Implementar | `/implement <item>` | `$mattpocock-skills:implement <item>` | Testes primeiro, branch própria, revisão de código, Bugs ligados; item em **Done** | Revisa e aprova o pull request |
+| Fechar | — | — | Registra que a Feature aguarda fechamento | Fecha a Feature e o Epic (**Closed**) |
+
+Quando a IA precisa de uma decisão, o item vai para **Paused** e ela
+pergunta; com a resposta, volta para *Committed*. Cada etapa deixa um
+comentário no item com o que foi feito, quando, com qual modelo, esforço e
+tokens (exemplo em [4.4](#44-o-que-fica-registrado-no-item)).
+
+### 3.7 Problemas comuns
+
+| O que aparece | O que fazer |
+|---|---|
+| A extensão não aparece em *Extensions → Shared* | O compartilhamento ainda não foi feito, ou foi feito para outro nome de organização. Escreva para contato@parsomsolucoes.com.br. |
+| *Load ParSoM catalog* desativado | Faltam os estados: clique em **Add ParSoM states** (3.3, passo 3). |
+| Um campo mostra *No options* | O catálogo não foi salvo para o processo do projeto: refaça *Load ParSoM catalog → Load rules → Save configuration* no processo certo e recarregue a página (F5). |
+| *Create AI files* recusa e lista estados | O processo do projeto não tem os estados ParSoM: **Add ParSoM states**. |
+| No resumo: regras **NAO RECEBIDAS** | Confira a variável `PERSONAL_ACCESS_TOKEN` e se a organização está licenciada. Sem as regras a IA para e avisa. |
+| *Failed to authenticate* ou "PAT expirado ou inválido" | Gere outro token, rode de novo o `az devops login` e atualize a variável. |
+| A IA não oferece o Epic ou a Feature | Eles precisam estar em **Approved** (a Feature, filha do Epic). |
 
 ## 4. Exemplos
 
@@ -285,36 +486,21 @@ npm run build-dev      # compilação de desenvolvimento
 
 ### 5.3 Instalar numa organização
 
-1. **Processo**: em *Organization settings → Process*, crie um processo
-   herdado de **Scrum** e acrescente os estados que o fluxo usa: Epic e
-   Feature com **Approved** e **Closed**; Product Backlog Item com
-   **Paused** e **Blocked**.
-2. **Extensão**: a extensão é **privada** e verifica a licença da
-   organização no servidor da ParSoM. Para avaliar, peça o
-   compartilhamento em **contato@parsomsolucoes.com.br** informando o nome
-   da organização; a ParSoM compartilha a extensão e libera a licença. (Para
-   publicar a sua própria cópia, troque o `publisher` em
-   `Azure-DevOps-Fields.json` e envie o `.vsix` em
-   https://marketplace.visualstudio.com/manage como extensão privada.)
-3. **Catálogos**: em *Organization settings*, no grupo *Extensions*, abra
-   **ParSoM Smart Fields**. Escolha o processo e o tipo **Epic**, aba
-   *Import / Export*, **Load ParSoM catalog**: a extensão baixa o
-   catálogo do servidor da ParSoM. Confira a prévia (nada é criado antes
-   do próximo clique), clique em *Create fields and load rules* e salve.
-   Repita com o tipo **Feature** (a prévia mostra 2 páginas, 10 grupos,
-   40 campos e 34 regras). Os catálogos ficam no servidor em
-   `App_Data/parsom-ia-templates/catalogo-epic/` e `catalogo-feature/`,
-   um arquivo em cada pasta, copiados de
-   `Catalogos/Epic_2.17.0/catalogo-epic.json` e
-   `Catalogos/Feature_1.2.0/catalogo-feature.json`; *Choose file* ainda
-   aceita um arquivo do computador.
-4. **Usar**: crie um Epic, preencha as páginas ParSoM, salve, e use
-   **"…" → Create AI files in the repository**.
+O roteiro de instalação e uso está na seção
+[3. Instalar e usar, passo a passo](#3-instalar-e-usar-passo-a-passo),
+começando pelo pedido de compartilhamento da extensão (3.2). Para publicar
+a sua própria cópia, troque o `publisher` em `Azure-DevOps-Fields.json` e
+envie o `.vsix` em https://marketplace.visualstudio.com/manage como extensão
+privada. No servidor, os catálogos ficam em
+`App_Data/parsom-ia-templates/catalogo-epic/` e `catalogo-feature/`, um
+arquivo em cada pasta, copiados de `Catalogos/Epic_2.17.0/catalogo-epic.json`
+e `Catalogos/Feature_1.2.0/catalogo-feature.json`. A imagem do processo
+(3.1) é gerada por `python tools/processo-diagrama.py --png`.
 
 O passo a passo completo, com cada tela, está no manual, em
 **https://parsomproject.com.br/manual/** (português, inglês e espanhol).
-No repositório: [`site/manual/index.html`](site/manual/index.html) e o PDF
-[`Manual/Manual-ParSoM-Smart-Fields.pdf`](Manual/Manual-ParSoM-Smart-Fields.pdf)
+Em PDF:
+[`Manual-ParSoM-Smart-Fields.pdf`](https://parsomproject.com.br/manual/Manual-ParSoM-Smart-Fields.pdf)
 (português). Depois de mudar o manual, `npm run manual:pdf` gera o PDF de
 novo (Edge ou Chrome, com internet para as fontes) e grava nos dois lugares.
 
@@ -341,7 +527,7 @@ curl http://localhost:5181/regras-iniciais   # o documento "inicio" em texto
 
 O endereço MCP é `http://localhost:5181/mcp`, com as ferramentas
 `parsom_indice` e `parsom_documento(nome)`. Detalhes, instalação na
-hospedagem e como mudar uma regra: [`servidor-mcp/README.md`](servidor-mcp/README.md).
+hospedagem e como mudar uma regra: `servidor-mcp/README.md`.
 
 ### 5.5 Os scripts dos conjuntos, sem Azure DevOps
 
@@ -405,7 +591,7 @@ python scripts/session-start.py --etapas --sem-azure # quadro de modelos por eta
   registrado e comentário com a hora errada; e cobram o quadro de fim de
   etapa.
 
-Detalhes: [`marketplace/privacy.md`](marketplace/privacy.md).
+Detalhes: `marketplace/privacy.md`.
 
 ## 9. Limitações conhecidas
 
@@ -417,15 +603,15 @@ Detalhes: [`marketplace/privacy.md`](marketplace/privacy.md).
   Epic pai.
 - Campos de texto longo são editados como texto simples.
 - Os conjuntos de IA esperam um processo herdado de Scrum com os estados
-  extras descritos em 5.3.
+  extras descritos em 3.3.
 
 ## 10. Licença e créditos
 
 O código da extensão nasceu de um fork da extensão
 [Cascading Picklists](https://github.com/microsoft/azure-devops-extension-cascading-picklist)
-da Microsoft (licença MIT); veja [`LICENSE`](LICENSE). Os catálogos, as
+da Microsoft (licença MIT); veja `LICENSE`. Os catálogos, as
 regras do servidor e os conjuntos de IA são da ParSoM; os termos de uso da
-extensão estão em [`marketplace/license.md`](marketplace/license.md).
+extensão estão em `marketplace/license.md`.
 
 **Mais detalhes**: https://parsomproject.com.br ·
 **Contato**: contato@parsomsolucoes.com.br
