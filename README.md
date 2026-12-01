@@ -16,6 +16,7 @@ parando quando precisa de uma pessoa.
 >
 > - **Manual de instalação, passo a passo:** https://parsomproject.com.br/manual/
 > - **Manual em PDF:** https://parsomproject.com.br/manual/Manual-ParSoM-Smart-Fields.pdf
+> - **Simulador do Epic (vídeo de 44 s):** https://parsomproject.com.br/#simulador
 
 > **Importante: a extensão é privada.** Ela não aparece para qualquer
 > organização na loja da Microsoft. Antes de instalar, a ParSoM precisa
@@ -141,6 +142,22 @@ scripts que medem, travam e registram.
 Cada etapa grava no próprio item **o que foi feito, quando, com qual
 modelo, com qual esforço e quantos tokens**. Ao fim, a Feature soma tempo e
 tokens de cada fase.
+
+### 2.5 Veja funcionando: o simulador do Epic
+
+É possível **simular** o preenchimento de um Epic sem instalar nada. O
+simulador mostra uma parte do formulário com as regras reais do catálogo e,
+a cada escolha, diz qual regra agiu e por quê: o Frontend que se desliga
+quando a solução é só API, combinações que bloqueiam o salvamento, campos
+que passam a ser obrigatórios quando se marca RAG.
+
+[![O simulador do Epic: o painel à direita explica cada regra que agiu](images/simulador-capa.jpg)](https://parsomproject.com.br/#simulador)
+
+- **Vídeo, para qualquer pessoa:** na seção "Veja as regras agindo" do
+  site, https://parsomproject.com.br/#simulador (ou o arquivo direto, https://parsomproject.com.br/img/simulador.mp4).
+- **Simulador interativo:** https://claude.ai/artifact/27WJ1B2r2BmiDmyuJTcVxn. É uma amostra com 11 campos e 18 das 215
+  regras do catálogo, de acesso restrito: a ParSoM libera para avaliação.
+  Peça em **contato@parsomsolucoes.com.br**.
 
 ## 3. Instalar e usar, passo a passo
 

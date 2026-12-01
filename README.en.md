@@ -16,6 +16,7 @@ the board and stopping when it needs a person.
 >
 > - **Installation manual, step by step:** https://parsomproject.com.br/manual/
 > - **Manual as PDF (Portuguese):** https://parsomproject.com.br/manual/Manual-ParSoM-Smart-Fields.pdf
+> - **Epic simulator (44 s video):** https://parsomproject.com.br/#simulador
 
 > **Important: the extension is private.** It does not show up for every
 > organization in the Microsoft store. Before installing, ParSoM must
@@ -149,6 +150,23 @@ measure, lock and record.
 Every stage writes on the item itself **what was done, when, with which
 model, at what effort and how many tokens**. At the end, the Feature adds
 up time and tokens for each phase.
+
+### 2.5 See it working: the Epic simulator
+
+You can **simulate** filling in an Epic without installing anything. The
+simulator shows part of the form with the catalog's real rules and, on
+every choice, says which rule acted and why: the Frontend switching off
+when the solution is API only, combinations that block the save, fields
+that become required when RAG is ticked.
+
+[![The Epic simulator: the panel on the right explains each rule that acted](images/simulador-capa.jpg)](https://parsomproject.com.br/#simulador)
+
+- **Video, for anyone:** in the "See the rules at work" section of the
+  site, https://parsomproject.com.br/#simulador (or the file itself, https://parsomproject.com.br/img/simulador.mp4). The screens are in
+  Portuguese, like the catalog.
+- **Interactive simulator:** https://claude.ai/artifact/27WJ1B2r2BmiDmyuJTcVxn. A sample with 11 fields and 18 of the
+  catalog's 215 rules, with restricted access: ParSoM opens it for
+  evaluation. Ask at **contato@parsomsolucoes.com.br**.
 
 ## 3. Installing and using, step by step
 
